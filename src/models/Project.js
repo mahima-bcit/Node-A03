@@ -2,25 +2,29 @@ const mongoose = require("mongoose");
 
 const tagSchema = new mongoose.Schema(
   { name: { type: String, required: true, trim: true } },
-  { _id: false }
+  { _id: false },
 );
 
 const imageSchema = new mongoose.Schema(
   {
     path: String,
     alt: String,
-    type: String, // cover/screenshot
+    type: String,
   },
-  { _id: false }
+  { _id: false },
 );
 
 const projectSchema = new mongoose.Schema(
   {
-    slug: { type: String, required: true, trim: true, unique: true },
+    slug: {
+      type: String,
+      required: true,
+      trim: true,
+      unique: true,
+      match: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+    },
     title: { type: String, required: true, trim: true },
     description: { type: String, required: true },
-
-    // A03 required
     isActive: { type: Boolean, required: true },
     tags: { type: [tagSchema], default: [] },
     categoryId: {
@@ -29,7 +33,6 @@ const projectSchema = new mongoose.Schema(
       required: true,
     },
 
-    // Optional but keeps your A02 UI working
     tagline: { type: String, default: "" },
     stack: { type: [String], default: [] },
     images: { type: [imageSchema], default: [] },
@@ -38,7 +41,7 @@ const projectSchema = new mongoose.Schema(
       updated: String,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 module.exports = mongoose.model("Project", projectSchema, "projects");

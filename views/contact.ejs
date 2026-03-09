@@ -1,5 +1,9 @@
 <h1>Contact Me</h1>
 
+<% if (error) { %>
+  <p><strong><%= error %></strong></p>
+<% } %>
+
 <div class="sidebar-layout">
   <section class="card pad contact-card">
     <form method="POST" action="/contact">

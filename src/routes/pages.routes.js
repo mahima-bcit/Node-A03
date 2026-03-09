@@ -2,6 +2,15 @@ const express = require("express");
 const router = express.Router();
 
 const repo = require("../lib/projects.repository");
+const Contact = require("../models/Contact");
+
+function renderDbError(res, req) {
+  return res.status(500).render("db-error", {
+    title: "Database Error",
+    error: res.locals.dbError,
+    path: req.originalUrl,
+  });
+}
 
 // GET /
 router.get("/", (req, res) => {
@@ -15,9 +24,7 @@ router.get("/about", (req, res) => {
 
 // GET /projects?q=term
 router.get("/projects", async (req, res) => {
-  if (!res.locals.dbReady) {
-    return res.status(500).render("db-error", { error: res.locals.dbError });
-  }
+  if (!res.locals.dbReady) return renderDbError(res, req);
 
   const q = (req.query.q || "").trim();
   const tag = (req.query.tag || "").trim();
@@ -33,9 +40,7 @@ router.get("/projects", async (req, res) => {
 });
 
 router.get("/projects/category/:slug", async (req, res) => {
-  if (!res.locals.dbReady) {
-    return res.status(500).render("db-error", { error: res.locals.dbError });
-  }
+  if (!res.locals.dbReady) return renderDbError(res, req);
 
   const q = (req.query.q || "").trim();
   const tag = (req.query.tag || "").trim();
@@ -53,7 +58,7 @@ router.get("/projects/category/:slug", async (req, res) => {
     categoryId: category._id,
   });
   res.render("projects", {
-    title: `Projects = ${category.name}`,
+    title: `Projects - ${category.name}`,
     projects,
     q,
     tag,
@@ -63,10 +68,9 @@ router.get("/projects/category/:slug", async (req, res) => {
 
 // GET /projects/:slug
 router.get("/projects/:slug", async (req, res) => {
-  if (!res.locals.dbReady) {
-    return res.status(500).render("db-error", { error: res.locals.dbError });
-  }
+  if (!res.locals.dbReady) return renderDbError(res, req);
 
+  const slug = req.params.slug;
   const project = await repo.findBySlug(req.params.slug);
 
   if (!project || project.isActive !== true) {
@@ -76,7 +80,7 @@ router.get("/projects/:slug", async (req, res) => {
   }
 
   const otherProjects = (await repo.getActiveProjects()).filter(
-    (p) => p.slug !== project.slug,
+    (p) => p.slug !== slug,
   );
 
   res.render("project-details", {
@@ -89,21 +93,41 @@ router.get("/projects/:slug", async (req, res) => {
 
 // GET /contact
 router.get("/contact", (req, res) => {
-  res.render("contact", { title: "Contact" });
+  res.render("contact", { title: "Contact", error: null });
 });
 
 // POST /contact
-router.post("/contact", (req, res) => {
-  console.log("CONTACT SUBMISSION: ", req.body);
+router.post("/contact", async (req, res) => {
+  if (!res.locals.dbReady) {
+    return res.status(500).render("contact", {
+      title: "Contact",
+      error: "Database not connected.",
+    });
+  }
 
-  res.render("contact-success", {
-    title: `Thank you, ${req.body.name}! We have received your message.`,
-    data: req.body,
-  });
-});
+  const formData = {
+    name: req.body.name,
+    email: req.body.email,
+    message: req.body.message,
+  };
 
-router.get("/404", (req, res) => {
-  res.status(404).render("404", { title: "Not Found", path: req.originalUrl });
+  try {
+    await Contact.create({
+      ...formData,
+      postedDate: new Date(),
+      isRead: false,
+    });
+
+    return res.render("contact-success", {
+      title: "Contact Success",
+      data: formData,
+    });
+  } catch (e) {
+    return res.status(400).render("contact", {
+      title: "Contact",
+      error: "Could not save message. Check inputs.",
+    });
+  }
 });
 
 module.exports = router;

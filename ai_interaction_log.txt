@@ -4,6 +4,7 @@ AI Tool(s) Used:
 What I used it for:
 - Designing and improving the CSS stylesheet for project, including layout, color palette, mobile responsiveness, and page-specific components.
 - Verifying expected API behavior (status codes, JSON shape, error responses)
+- Writing/cleaning the README route overview and project structure section.
 
 Specific prompts/questions I asked (at least 3):
 - What color palette should I use for a student software developer portfolio?

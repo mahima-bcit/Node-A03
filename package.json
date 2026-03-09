@@ -1,11 +1,12 @@
 {
-  "name": "node-a02-portfolio-launchpad",
+  "name": "node-a03-portfolio-launchpad-mongodb",
   "version": "1.0.0",
-  "description": "BCIT SSD Node A02 - Portfolio Launchpad refactor with view engine + layouts",
+  "description": "BCIT SSD Node A03 - Portfolio Launchpad with MongoDB Integration: Atlas + Mongoose + Mini CMS",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "import-projects": "node scripts/import-projects.js"
   },
   "dependencies": {
     "dotenv": "^17.3.1",

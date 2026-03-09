@@ -1,6 +1,6 @@
 /* ==========================================================
    Portfolio – Slate Blue + Warm White Theme
-   Mahima Sharma | BCIT SSD Node.js A02
+   Mahima Sharma | BCIT SSD Node.js A03
    ========================================================== */
 
 /* ----------------------------------------------------------
@@ -192,26 +192,32 @@ nav a:hover {
    ---------------------------------------------------------- */
 .btn,
 button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 10px 14px;
   border-radius: 12px;
   border: 1px solid var(--border);
   font-weight: 800;
   cursor: pointer;
-}
-
-.btn {
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease,
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
   background: rgba(255, 255, 255, 0.9);
   color: var(--text);
 }
 
-.btn:hover {
-  filter: brightness(1.02);
+.btn:hover,
+button:not(.nav-toggle):not(.slider-btn):hover {
+  transform: translateY(-1px);
+  opacity: 0.96;
 }
 
-/* Primary (gradient) */
 .btn.primary,
-button {
+.btn-primary {
   border-color: transparent;
   background: linear-gradient(90deg, var(--accent), var(--accent2));
   color: #ffffff;
@@ -219,7 +225,7 @@ button {
 }
 
 .btn.primary:hover,
-button:hover {
+.btn-primary:hover {
   filter: brightness(1.05);
 }
 
@@ -239,7 +245,8 @@ button:hover {
 .btn:focus,
 button:focus,
 input:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
   outline: 3px solid rgba(74, 111, 165, 0.22);
   outline-offset: 2px;
 }
@@ -414,7 +421,7 @@ textarea:focus {
 }
 
 /* ----------------------------------------------------------
-   10. PILLS (tags / stack)
+   10. PILLS (tags)
    ---------------------------------------------------------- */
 .pills {
   display: flex;
@@ -576,20 +583,6 @@ textarea:focus {
   color: var(--text);
 }
 
-/* Cover image (standalone, outside .detail) */
-.cover {
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  overflow: hidden;
-  margin-bottom: 14px;
-}
-
-.cover img {
-  width: 100%;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-}
-
 /* ----------------------------------------------------------
    13. IMAGE SLIDER
    ---------------------------------------------------------- */
@@ -633,11 +626,14 @@ textarea:focus {
   align-items: center;
   justify-content: center;
   box-shadow: none;
-  transition: background 0.2s;
+  transition: background 0.2s ease;
 }
 
 .slider-btn:hover {
   background: rgba(0, 0, 0, 0.7);
+  transform: translateY(-50%);
+  opacity: 1;
+  filter: none;
 }
 
 .slider-btn.prev {
@@ -701,8 +697,8 @@ textarea:focus {
   color: var(--text);
   font-size: 15px;
   transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .form-group textarea {
@@ -776,10 +772,10 @@ textarea::placeholder {
 }
 
 /* ----------------------------------------------------------
-   17. RESPONSIVE
+   17. RESPONSIVE - Public HTML
    ---------------------------------------------------------- */
 @media (max-width: 850px) {
-  .hero-split {
+  .hero.hero-split {
     grid-template-columns: 1fr;
     margin-top: 28px;
   }
@@ -857,5 +853,394 @@ textarea::placeholder {
   .searchbar button {
     width: 100%;
     text-align: center;
+  }
+}
+
+/* ----------------------------------------------------------
+   18. ADMIN CMS
+   ---------------------------------------------------------- */
+.admin-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.admin-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.admin-eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5b6b86;
+}
+
+.admin-toolbar h1 {
+  margin: 0;
+  font-size: 2.3rem;
+  line-height: 1.1;
+}
+
+.admin-subtitle {
+  margin: 0.5rem 0 0;
+  color: #5f6b7a;
+}
+
+.admin-toolbar-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.admin-project-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.admin-project-card {
+  padding: 1.5rem 1.75rem;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #e6ebf2;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+}
+
+.admin-project-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.admin-project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-project-title {
+  margin: 0.5rem 0;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.admin-project-slug {
+  margin: 0.35rem 0 0;
+  color: #738096;
+  font-size: 0.95rem;
+}
+
+.admin-project-right {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.85rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+
+.status-badge.is-active {
+  background: #e8f8ee;
+  color: #1f7a3f;
+}
+
+.status-badge.is-inactive {
+  background: #fff1f1;
+  color: #b42318;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.admin-project-meta {
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.meta-block {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.meta-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6d7b8f;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: #f3f6fb;
+  border: 1px solid #dde5f0;
+  color: #314055;
+  font-size: 0.92rem;
+}
+
+.chip-category {
+  width: fit-content;
+  background: #eef4ff;
+  border-color: #d7e5ff;
+  color: #234a8a;
+}
+
+.meta-muted {
+  color: #7b8797;
+}
+
+.admin-empty {
+  padding: 2rem;
+  text-align: center;
+}
+
+.btn-secondary {
+  background: #eef2f7;
+  color: #1f2937;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #fff;
+}
+
+.admin-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.admin-alert {
+  margin-bottom: 1rem;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
+  border: 1px solid;
+  font-weight: 600;
+}
+
+.admin-alert-error {
+  background: #fff4f4;
+  border-color: #f3c7c7;
+  color: #b42318;
+}
+
+.admin-form {
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e6ebf2;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.25rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-field-full {
+  grid-column: 1 / -1;
+}
+
+.admin-form .form-field label {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.admin-form input[type="text"],
+.admin-form select,
+.admin-form textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid #d8e1ec;
+  background: #fbfcfe;
+  color: var(--text);
+  font: inherit;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.admin-form select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.admin-form textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.admin-form input[type="text"]:focus,
+.admin-form select:focus,
+.admin-form textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(58, 103, 169, 0.12);
+  background: #ffffff;
+  outline: none;
+}
+
+.field-help {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #6b7688;
+}
+
+.admin-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e8edf4;
+  flex-wrap: wrap;
+}
+
+.admin-form-actions .btn,
+.admin-form-actions button {
+  min-width: 140px;
+}
+
+.admin-dashboard-header {
+  margin-bottom: 1.5rem;
+}
+
+.admin-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.admin-nav-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.35rem;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #e6ebf2;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.admin-nav-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  border-color: #d8e3f2;
+  text-decoration: none;
+}
+
+.admin-nav-content h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  color: var(--text);
+}
+
+.admin-nav-content p {
+  margin: 0 0 0.85rem;
+  color: #61708a;
+}
+
+.admin-nav-link {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+button:disabled,
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+button:disabled:hover,
+.btn:disabled:hover {
+  filter: none;
+  transform: none;
+  opacity: 0.55;
+}
+
+/* ----------------------------------------------------------
+   19. RESPONSIVE - Admin HTML
+   ---------------------------------------------------------- */
+@media (max-width: 700px) {
+  .admin-project-right {
+    align-items: flex-start;
+  }
+
+  .admin-project-top {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-field-full {
+    grid-column: auto;
+  }
+
+  .admin-form-actions {
+    justify-content: stretch;
+  }
+
+  .admin-form-actions .btn,
+  .admin-form-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-dashboard-grid {
+    grid-template-columns: 1fr;
   }
 }

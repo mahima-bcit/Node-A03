@@ -8,7 +8,7 @@ const contactSchema = new mongoose.Schema(
     postedDate: { type: Date, required: true, default: Date.now },
     isRead: { type: Boolean, required: true, default: false },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 module.exports = mongoose.model("Contact", contactSchema, "contacts");

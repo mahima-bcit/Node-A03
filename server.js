@@ -1,32 +1,30 @@
-require("dotenv").config();
-
-const { initMongo, isDbReady, getDbError } = require("./src/lib/mongo");
-
-initMongo(process.env.MONGODB_URI);
-
 const express = require("express");
 const path = require("path");
 const expressLayouts = require("express-ejs-layouts");
+require("dotenv").config();
 
 const pageRouter = require("./src/routes/pages.routes");
 const apiRouter = require("./src/routes/api.routes");
 
+const adminRouter = require("./src/routes/admin.routes");
+const { initMongo, isDbReady, getDbError } = require("./src/lib/mongo");
+
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Start Mongo
+initMongo(process.env.MONGODB_URI);
 
 // Middleware
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: false }));
 
-app.use((req, res, next) => {
-  res.locals.dbReady = isDbReady();
-  res.locals.dbError = getDbError();
-  next();
-});
-
+// Globals for ALL views
 app.use((req, res, next) => {
   res.locals.title = "Portfolio Launchpad";
+  res.locals.dbReady = isDbReady();
+  res.locals.dbError = getDbError();
   next();
 });
 
@@ -40,6 +38,7 @@ app.set("layout", "layouts/layout-full");
 // Routers
 app.use("/", pageRouter);
 app.use("/api", apiRouter);
+app.use("/admin", adminRouter);
 
 // 404 Handling
 // Unknown non-API routes

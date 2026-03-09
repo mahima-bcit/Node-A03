@@ -12,10 +12,12 @@ async function initMongo(uri) {
   }
 
   try {
-    await mongoose.connect(uri);
+    await mongoose.connect(uri, {
+      dbName: "node-a03",
+    });
     dbReady = true;
     dbError = null;
-    console.log("MongoDB connected");
+    console.log("Connected to MongoDB: ", mongoose.connection.name);
   } catch (err) {
     dbReady = false;
     dbError = err.message;

@@ -28,13 +28,13 @@
     id="tag" 
     name="tag" 
     value="<%= tag || '' %>" 
-    placeholder="Tag (e.g. crud)" 
+    placeholder="Tag... (e.g. crud)" 
     autocomplete="off" 
   />
 
   <button type="submit">Search</button>
 
-  <% if (q) { %>
+  <% if (q || tag) { %>
     <a class="clear-link" href="/projects" aria-label="Clear search">Clear</a>
   <% } %>
 </form>

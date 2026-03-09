@@ -7,7 +7,7 @@ function escapeRegex(s = "") {
 
 function buildFilter({ q, tag, categoryId, activeOnly } = {}) {
   const and = [];
-  
+
   if (activeOnly) and.push({ isActive: true });
   if (categoryId) and.push({ categoryId });
 
@@ -43,7 +43,11 @@ async function findBySlug(slug) {
 
 async function findById(id) {
   if (!id) return null;
-  return Project.findById(id).populate("categoryId").lean();
+  try {
+    return await Project.findById(id).populate("categoryId").lean();
+  } catch (err) {
+    return null;
+  }
 }
 
 async function getCategoryBySlug(slug) {
